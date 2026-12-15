@@ -54,7 +54,7 @@ export function MemoItem({ memo, editable }: { memo: AdminMemo; editable: boolea
             <button
               type="button"
               onClick={() => setEditing(true)}
-              className="rounded-lg px-3 py-2 text-xs font-semibold text-slate-300 ring-1 ring-inset ring-line-strong transition hover:bg-white/5"
+              className="rounded-lg px-3 py-2 text-xs font-semibold text-slate-300 ring-1 ring-inset ring-line-strong transition hover:bg-black/[0.04]"
             >
               編集
             </button>

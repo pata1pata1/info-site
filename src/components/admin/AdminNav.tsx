@@ -28,7 +28,7 @@ export function AdminNav() {
                 className={`block rounded-md px-3 py-2 text-sm transition-colors ${
                   active
                     ? "bg-cyan-400/10 font-semibold text-cyan-200 ring-1 ring-inset ring-cyan-300/25"
-                    : "text-slate-400 hover:bg-white/5 hover:text-slate-100"
+                    : "text-slate-400 hover:bg-black/[0.04] hover:text-slate-100"
                 }`}
               >
                 {item.label}

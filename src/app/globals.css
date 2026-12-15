@@ -1,108 +1,121 @@
 @import "tailwindcss";
 
 /*
- * 配色はすべてここで管理する（深いネイビーをベースにした、落ち着いた近未来ダークUI）。
+ * 配色はすべてここで管理する（白をベースにした、清潔感のある明るいUI）。
  * コンポーネントでは slate（文字）・cyan（アクセント）・下の独自トークンのクラスを使い、
- * 色コードを直接書かない。slate / cyan は Tailwind 既定値を濃紺背景向けに置き換えている。
+ * 色コードを直接書かない。
+ *
+ * 注意：もともと濃紺背景向けに作ったため、クラス名の数字と明るさが Tailwind 既定と逆になっている。
+ * slate-50 がいちばん濃い文字、slate-600 がいちばん淡い文字。cyan / 各色の 100〜300 も
+ * 「白地で読める濃い色」に置き換えている（text-amber-200 は濃い琥珀色で表示される）。
+ * 背景のトークン名（night など）も旧ダークテーマの名残で、中身は明るい色。
  */
 @theme {
   --font-sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", Meiryo, system-ui, sans-serif;
 
-  /* 背景（暗い順：night-2 < night < section < panel） */
-  --color-night: #07131f; /* ページ全体 */
-  --color-night-2: #050c14; /* さらに暗い面（入力欄・モーダル背景・フッター） */
-  --color-section: #0a1826; /* ページ上部の見出しセクション */
-  --color-panel: rgb(13 29 44 / 0.94); /* カード #0D1D2C */
-  --color-panel-hover: rgb(17 37 56 / 0.96);
-  --color-line: #1a3448; /* カード・区切りの枠線 */
-  --color-line-strong: #27475f;
+  /* 背景 */
+  --color-night: #f6f9fb; /* ページ全体（ごく淡いグレー） */
+  --color-night-2: #ffffff; /* 入力欄・モーダル・フッターなどの白い面 */
+  --color-section: #eef6f8; /* ページ上部の見出しセクション（淡い水色） */
+  --color-panel: #ffffff; /* カード */
+  --color-panel-hover: #fbfeff;
+  --color-line: #e3e9ee; /* カード・区切りの枠線 */
+  --color-line-strong: #cdd7df;
 
-  /* 文字（slate を置き換え） */
-  --color-slate-50: #f5f8fc; /* メイン見出し */
-  --color-slate-100: #e6edf5;
-  --color-slate-200: #d6e0eb;
-  --color-slate-300: #c7d3e0; /* 本文 */
-  --color-slate-400: #adbfd0; /* 説明・補足文 */
-  --color-slate-500: #94a8bc; /* 補助テキスト（日付・ラベル） */
-  --color-slate-600: #71869a; /* かなり弱い補助文字・区切り記号 */
-  --color-slate-700: #3c5368;
+  /* 文字（slate を置き換え。数字が小さいほど濃い） */
+  --color-slate-50: #0f1c2b; /* メイン見出し */
+  --color-slate-100: #1c2a3a;
+  --color-slate-200: #273647;
+  --color-slate-300: #334354; /* 本文 */
+  --color-slate-400: #4d5d6e; /* 説明・補足文 */
+  --color-slate-500: #677686; /* 補助テキスト（日付・ラベル） */
+  --color-slate-600: #8c99a6; /* かなり弱い補助文字・区切り記号 */
+  --color-slate-700: #bcc6cf;
 
-  /* アクセント（cyan を置き換え。リンク・強調・フォーカスに限定して使う） */
-  --color-cyan-50: #e8fafd;
-  --color-cyan-100: #c9f1f9;
-  --color-cyan-200: #79dff0; /* 淡い青（ホバー・見出しアクセント） */
-  --color-cyan-300: #48d7f2; /* アクセントのシアン（リンク） */
+  /* アクセント（cyan を置き換え。リンク・強調・フォーカスに限定して使う。白地で読める濃さ） */
+  --color-cyan-50: #063c4b;
+  --color-cyan-100: #08506a;
+  --color-cyan-200: #0a6c86; /* ホバー時のリンク */
+  --color-cyan-300: #0a85a3; /* アクセント（リンク） */
+
+  /* 状態・カテゴリ色の文字（白地で読めるよう濃い色に置き換え） */
+  --color-amber-100: #6b3a0b;
+  --color-amber-200: #8a4a0c;
+  --color-amber-300: #b45f09;
+  --color-rose-200: #9f1739;
+  --color-rose-300: #be1e48;
+  --color-emerald-200: #05603f;
+  --color-emerald-300: #067a52;
+  --color-emerald-400: #059669;
+  --color-orange-200: #93330f;
+  --color-orange-300: #c2410c;
+  --color-orange-400: #ea580c;
+  --color-red-300: #b91c1c;
+  --color-red-400: #dc2626;
+  --color-indigo-200: #3730a3;
+  --color-teal-200: #115e59;
+  --color-sky-200: #075985;
+  --color-blue-200: #1e40af;
 }
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
-/* 背景：濃紺のごく薄いグラデーション＋上部の控えめな光 */
+/* 背景：ごく淡いグレー＋上部にうっすら水色 */
 body {
   background-color: var(--color-night);
   background-image:
-    radial-gradient(1200px 600px at 50% -240px, rgb(72 215 242 / 0.06), transparent 70%),
-    radial-gradient(900px 500px at 100% 0%, rgb(56 120 200 / 0.06), transparent 70%),
-    linear-gradient(180deg, var(--color-section) 0%, var(--color-night) 40%);
+    radial-gradient(1200px 600px at 50% -240px, rgb(10 133 163 / 0.06), transparent 70%),
+    linear-gradient(180deg, #ffffff 0%, var(--color-night) 40%);
   background-attachment: fixed;
   color: var(--color-slate-300);
 }
 
-/* カード・リストの面（濃紺のパネル＋細い枠線） */
+/* カード・リストの面（白いパネル＋細い枠線＋ごく薄い影） */
 @utility panel {
   background-color: var(--color-panel);
   border: 1px solid var(--color-line);
-  backdrop-filter: blur(8px);
-  box-shadow: inset 0 1px 0 rgb(121 223 240 / 0.04);
+  box-shadow: 0 1px 2px rgb(15 28 43 / 0.04);
 }
 
-/* ホバー時にわずかに明るくする（発光は控えめ） */
+/* ホバー時に枠線をアクセント色にし、影を少し浮かせる */
 @utility panel-glow {
   transition: border-color 200ms, background-color 200ms, box-shadow 200ms;
   &:hover {
     background-color: var(--color-panel-hover);
-    border-color: rgb(72 215 242 / 0.32);
-    box-shadow:
-      inset 0 1px 0 rgb(121 223 240 / 0.05),
-      0 8px 28px -14px rgb(72 215 242 / 0.25);
+    border-color: rgb(10 133 163 / 0.35);
+    box-shadow: 0 10px 28px -16px rgb(15 28 43 / 0.22);
   }
 }
 
-/* 細いグリッド線（青系・低透明度。外側に向かってフェードアウト） */
+/* 細いグリッド線（淡い水色。外側に向かってフェードアウト） */
 @utility bg-grid {
   background-image:
-    linear-gradient(to right, rgb(96 150 205 / 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(96 150 205 / 0.07) 1px, transparent 1px);
+    linear-gradient(to right, rgb(10 133 163 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(10 133 163 / 0.06) 1px, transparent 1px);
   background-size: 40px 40px;
   mask-image: radial-gradient(ellipse 70% 70% at 50% 40%, #000 30%, transparent 100%);
 }
 
 /*
- * TOPヒーローの背景画像（public/images/hero-dog.webp：wan.PNG を濃紺デュオトーンに加工したもの）。
- * 装飾なので不透明度を低くし、スマホでは文字の背後に来るためさらに弱める。
+ * TOPヒーローの背景（淡い水色と緑のやわらかいグラデーション）。
+ * 以前の濃紺デュオトーン画像（public/images/hero-dog.webp）は明るいテーマに合わないため使っていない。
  */
 @utility hero-art {
-  background-image: url("/images/hero-dog.webp");
-  background-size: cover;
-  background-position: 18% center;
-  opacity: 0.4;
-  @media (width >= 48rem) {
-    background-position: center;
-    opacity: 0.6;
-  }
+  background:
+    radial-gradient(ellipse 60% 80% at 10% 0%, rgb(125 211 252 / 0.28), transparent 70%),
+    radial-gradient(ellipse 50% 70% at 95% 20%, rgb(110 231 183 / 0.22), transparent 70%),
+    linear-gradient(180deg, #ffffff, var(--color-section));
 }
 
-/* ヒーロー画像の上に重ねる濃紺のオーバーレイ（中央の文字の背後を濃くし、下端はページ背景へなじませる） */
+/* ヒーロー下端をページ背景へなじませる */
 @utility hero-overlay {
-  background:
-    radial-gradient(ellipse 55% 60% at 50% 50%, color-mix(in srgb, var(--color-night) 72%, transparent), transparent 80%),
-    linear-gradient(90deg, color-mix(in srgb, var(--color-night) 45%, transparent), color-mix(in srgb, var(--color-night) 20%, transparent)),
-    linear-gradient(to bottom, color-mix(in srgb, var(--color-night) 30%, transparent) 0%, transparent 35%, transparent 65%, var(--color-night) 100%);
+  background: linear-gradient(to bottom, transparent 70%, var(--color-night) 100%);
 }
 
 /* 1px の細いアクセントライン */
 @utility glow-line {
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgb(72 215 242 / 0.4), transparent);
+  background: linear-gradient(90deg, transparent, rgb(10 133 163 / 0.35), transparent);
 }

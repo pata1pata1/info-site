@@ -9,9 +9,9 @@ const baseClass =
 
 const variantClass: Record<Variant, string> = {
   primary:
-    "border-cyan-300/50 bg-gradient-to-r from-blue-500/25 to-cyan-400/25 text-cyan-50 shadow-[0_0_20px_-8px_rgb(34_211_238/0.6)] hover:border-cyan-200/70 hover:from-blue-500/35 hover:to-cyan-400/35 hover:shadow-[0_0_28px_-6px_rgb(34_211_238/0.7)] active:shadow-[0_0_16px_-8px_rgb(34_211_238/0.6)]",
+    "border-cyan-300 bg-cyan-300 text-white shadow-sm hover:border-cyan-200 hover:bg-cyan-200 hover:shadow-md",
   secondary:
-    "border-cyan-300/25 bg-night-2/70 text-slate-200 hover:border-cyan-300/45 hover:bg-cyan-500/10 hover:text-cyan-50 hover:shadow-[0_0_22px_-10px_rgb(34_211_238/0.5)] active:bg-cyan-500/[0.06]",
+    "border-line-strong bg-white text-slate-200 shadow-sm hover:border-cyan-300/50 hover:bg-cyan-400/5 hover:text-cyan-200 active:bg-cyan-400/10",
 };
 
 type Props = Omit<ComponentProps<typeof Link>, "className"> & {

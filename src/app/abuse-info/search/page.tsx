@@ -78,7 +78,7 @@ function NoResults() {
         <Link href="/abuse-info/prefectures" className="rounded-lg px-4 py-2 font-semibold text-cyan-100 ring-1 ring-inset ring-cyan-300/30 transition hover:bg-cyan-400/10">
           都道府県から探す
         </Link>
-        <Link href="/#categories" className="rounded-lg px-4 py-2 font-semibold text-cyan-100 ring-1 ring-inset ring-cyan-300/30 transition hover:bg-cyan-400/10">
+        <Link href="/abuse-info#categories" className="rounded-lg px-4 py-2 font-semibold text-cyan-100 ring-1 ring-inset ring-cyan-300/30 transition hover:bg-cyan-400/10">
           カテゴリから探す
         </Link>
       </div>

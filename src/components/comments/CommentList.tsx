@@ -103,7 +103,7 @@ function CommentItem({ comment }: { comment: PublicComment }) {
         </dl>
       )}
 
-      <p className="mt-4 rounded-md bg-white/[0.02] px-3 py-2 text-xs text-slate-500 ring-1 ring-inset ring-line">
+      <p className="mt-4 rounded-md bg-black/[0.02] px-3 py-2 text-xs text-slate-500 ring-1 ring-inset ring-line">
         {commentStatusNotes[comment.status]}
       </p>
     </article>

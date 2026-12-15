@@ -139,7 +139,7 @@ export async function CaseDetail({ item, children }: Props) {
                 {item.timeline.map((event) => (
                   <li key={`${event.date}-${event.title}`} className="relative">
                     <span
-                      className="absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full bg-cyan-300 shadow-[0_0_10px_rgb(103_232_249/0.7)]"
+                      className="absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full bg-cyan-300 "
                       aria-hidden="true"
                     />
                     <p className="font-mono text-xs text-cyan-200/80">

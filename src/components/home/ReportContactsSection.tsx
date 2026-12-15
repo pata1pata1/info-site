@@ -49,7 +49,7 @@ export function ReportContactsSection() {
             <li>
               <a
                 href="tel:110"
-                className="panel group flex h-full flex-col overflow-hidden rounded-xl border-rose-400/30 transition-[border-color,box-shadow] duration-200 hover:border-rose-300/50 hover:shadow-[0_8px_28px_-14px_rgb(251_113_133/0.35)]"
+                className="panel group flex h-full flex-col overflow-hidden rounded-xl border-rose-400/30 transition-[border-color,box-shadow] duration-200 hover:border-rose-300/50 hover:shadow-[0_8px_28px_-14px_rgb(190_30_72/0.18)]"
               >
                 <div className="h-0.5 w-full bg-gradient-to-r from-rose-400/80 via-rose-300/60 to-transparent" aria-hidden="true" />
                 <div className="flex flex-1 flex-col px-6 py-4">
@@ -57,7 +57,7 @@ export function ReportContactsSection() {
                   <p className="mt-1.5 flex-1 text-sm leading-relaxed text-slate-300">
                     今まさに虐待が行われている、動物の生命に危険がある場合
                   </p>
-                  <p className="mt-2.5 font-mono text-5xl font-bold tracking-wider text-rose-200 drop-shadow-[0_0_12px_rgb(251_113_133/0.35)]">
+                  <p className="mt-2.5 font-mono text-5xl font-bold tracking-wider text-rose-200">
                     110
                   </p>
                   <CardFooter tone="rose">警察へ緊急通報</CardFooter>
@@ -123,7 +123,7 @@ function CardLabel({ children, tone = "cyan" }: { children: ReactNode; tone?: "c
   return (
     <span className={`inline-flex w-fit items-center gap-2 rounded-full border px-3 py-1 text-xs font-bold tracking-wide ${styles}`}>
       <span
-        className={`h-1.5 w-1.5 rounded-full ${tone === "rose" ? "bg-rose-300 shadow-[0_0_8px_rgb(253_164_175/0.8)]" : "bg-cyan-300 shadow-[0_0_8px_rgb(103_232_249/0.8)]"}`}
+        className={`h-1.5 w-1.5 rounded-full ${tone === "rose" ? "bg-rose-300 " : "bg-cyan-300 "}`}
         aria-hidden="true"
       />
       {children}

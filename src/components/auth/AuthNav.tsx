@@ -65,7 +65,7 @@ export function AuthNav() {
   const next = pathname.startsWith("/login") || pathname.startsWith("/signup") ? "/" : pathname;
   return (
     <div className="flex items-center gap-1">
-      <Link href={`/login?next=${encodeURIComponent(next)}`} className={`${linkClass} text-slate-300 hover:bg-white/5 hover:text-slate-100`}>
+      <Link href={`/login?next=${encodeURIComponent(next)}`} className={`${linkClass} text-slate-300 hover:bg-black/[0.04] hover:text-slate-100`}>
         ログイン
       </Link>
       <Link

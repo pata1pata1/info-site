@@ -83,7 +83,7 @@ export function AttachmentGallery({ attachments, unverified }: Props) {
               <button
                 type="button"
                 onClick={close}
-                className="flex h-10 w-10 items-center justify-center rounded-full text-slate-200 ring-1 ring-inset ring-line-strong hover:bg-white/10"
+                className="flex h-10 w-10 items-center justify-center rounded-full text-slate-200 ring-1 ring-inset ring-line-strong hover:bg-black/[0.06]"
                 aria-label="閉じる"
               >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">

@@ -30,7 +30,7 @@ export function GlobalNav({ items }: { items: NavItem[] }) {
                   className={`block rounded-md px-3 py-2 text-sm font-medium transition-colors ${
                     active
                       ? "bg-cyan-400/10 text-cyan-200 ring-1 ring-inset ring-cyan-300/25"
-                      : "text-slate-400 hover:bg-white/5 hover:text-slate-100"
+                      : "text-slate-400 hover:bg-black/[0.04] hover:text-slate-100"
                   }`}
                 >
                   {item.label}
@@ -48,7 +48,7 @@ export function GlobalNav({ items }: { items: NavItem[] }) {
         aria-expanded={open}
         aria-controls="mobile-nav"
         aria-label={open ? "メニューを閉じる" : "メニューを開く"}
-        className="inline-flex h-10 w-10 items-center justify-center rounded-md text-slate-300 ring-1 ring-inset ring-line hover:bg-white/5 hover:text-cyan-200 md:hidden"
+        className="inline-flex h-10 w-10 items-center justify-center rounded-md text-slate-300 ring-1 ring-inset ring-line hover:bg-black/[0.04] hover:text-cyan-200 md:hidden"
       >
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
           {open ? (
@@ -63,7 +63,7 @@ export function GlobalNav({ items }: { items: NavItem[] }) {
         <nav
           id="mobile-nav"
           aria-label="グローバルナビゲーション"
-          className="absolute inset-x-0 top-full border-b border-line bg-night-2 shadow-[0_16px_32px_-12px_rgb(3_10_18/0.7)] backdrop-blur-md md:hidden"
+          className="absolute inset-x-0 top-full border-b border-line bg-night-2 shadow-[0_16px_32px_-16px_rgb(15_28_43/0.2)] backdrop-blur-md md:hidden"
         >
           <ul className="mx-auto max-w-6xl px-4 py-2">
             {items.map((item) => {
@@ -77,7 +77,7 @@ export function GlobalNav({ items }: { items: NavItem[] }) {
                     className={`block rounded-md px-3 py-3 text-base ${
                       active
                         ? "bg-cyan-400/10 font-semibold text-cyan-200 ring-1 ring-inset ring-cyan-300/25"
-                        : "text-slate-300 hover:bg-white/5"
+                        : "text-slate-300 hover:bg-black/[0.04]"
                     }`}
                   >
                     {item.label}

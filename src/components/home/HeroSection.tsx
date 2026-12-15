@@ -19,7 +19,7 @@ export function HeroSection({ home }: { home: HomeContent }) {
 
       <div className="relative mx-auto flex max-w-6xl flex-col items-center px-4 py-20 text-center md:py-28">
         <span className="inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-400/5 px-3 py-1 text-[11px] font-medium tracking-[0.2em] text-cyan-200/80">
-          <span className="h-1.5 w-1.5 rounded-full bg-cyan-300 shadow-[0_0_8px_rgb(103_232_249/0.8)]" aria-hidden="true" />
+          <span className="h-1.5 w-1.5 rounded-full bg-cyan-300 " aria-hidden="true" />
           ANIMAL WELFARE INFORMATION
         </span>
 
