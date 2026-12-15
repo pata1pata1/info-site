@@ -9,7 +9,7 @@ type Props = {
 /** 事案の検索窓（TOPヒーロー・検索結果ページで共通）。送信すると /search?q=… へクライアント遷移する */
 export function SearchForm({ defaultValue = "", className = "" }: Props) {
   return (
-    <Form action="/search" role="search" className={`flex w-full gap-2 ${className}`}>
+    <Form action="/abuse-info/search" role="search" className={`flex w-full gap-2 ${className}`}>
       <label className="relative min-w-0 flex-1">
         <span className="sr-only">事案を検索</span>
         <svg

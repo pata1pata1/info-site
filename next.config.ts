@@ -12,6 +12,14 @@ const nextConfig: NextConfig = {
     // proxy（セッション更新）を通るリクエストの本文バッファ上限。既定の10MBでは画像が途中で切れる
     proxyClientMaxBodySize: UPLOAD_BODY_LIMIT,
   },
+  // 動物虐待者情報の各ページは /abuse-info 配下へ移動した。旧URL（検索エンジン・外部リンク・本文中のリンク）は恒久リダイレクトで引き継ぐ
+  async redirects() {
+    return ["animal-abuse", "bad-business", "good-business", "prefectures", "search"].map((section) => ({
+      source: `/${section}/:path*`,
+      destination: `/abuse-info/${section}/:path*`,
+      permanent: true,
+    }));
+  },
 };
 
 export default nextConfig;

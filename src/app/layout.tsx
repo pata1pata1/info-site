@@ -3,7 +3,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { getSiteContent } from "@/lib/cms/content";
 import { toPlainText } from "@/lib/richtext";
-import { categories, siteUrl } from "@/lib/site";
+import { navItems, siteUrl } from "@/lib/site";
 import "./globals.css";
 
 // 管理画面での保存時は revalidatePath で即時更新する。DB を直接編集した場合もこの間隔で反映される
@@ -32,10 +32,6 @@ export const viewport: Viewport = {
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const content = await getSiteContent();
-  const navItems = [
-    { href: "/", label: "TOP" },
-    ...categories.map((c) => ({ href: c.href, label: content.categories[c.slug].title })),
-  ];
 
   return (
     <html lang="ja" className="h-full scroll-smooth bg-night antialiased">

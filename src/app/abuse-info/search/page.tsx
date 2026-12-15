@@ -4,8 +4,9 @@ import { InfoCardGrid } from "@/components/info/InfoCardGrid";
 import { SearchForm } from "@/components/search/SearchForm";
 import { searchCaseSummaries } from "@/lib/cases";
 import { normalizeSearchQuery } from "@/lib/search";
+import { abuseSection } from "@/lib/site";
 
-export async function generateMetadata(props: PageProps<"/search">): Promise<Metadata> {
+export async function generateMetadata(props: PageProps<"/abuse-info/search">): Promise<Metadata> {
   const { query } = normalizeSearchQuery((await props.searchParams).q);
   return {
     title: query ? `「${query}」の検索結果` : "検索",
@@ -14,7 +15,7 @@ export async function generateMetadata(props: PageProps<"/search">): Promise<Met
   };
 }
 
-export default async function Page(props: PageProps<"/search">) {
+export default async function Page(props: PageProps<"/abuse-info/search">) {
   const { query, terms } = normalizeSearchQuery((await props.searchParams).q);
   const items = terms.length > 0 ? await searchCaseSummaries(terms) : [];
 
@@ -24,9 +25,13 @@ export default async function Page(props: PageProps<"/search">) {
         <div className="bg-grid pointer-events-none absolute inset-0 opacity-70" aria-hidden="true" />
         <div className="relative mx-auto max-w-6xl px-4 py-10 md:py-12">
           <nav aria-label="パンくずリスト" className="text-xs text-slate-500">
-            <ol className="flex items-center gap-1.5">
+            <ol className="flex flex-wrap items-center gap-1.5">
               <li>
                 <Link href="/" className="transition-colors hover:text-cyan-200">TOP</Link>
+              </li>
+              <li aria-hidden="true" className="text-slate-600">/</li>
+              <li>
+                <Link href={abuseSection.href} className="transition-colors hover:text-cyan-200">{abuseSection.name}</Link>
               </li>
               <li aria-hidden="true" className="text-slate-600">/</li>
               <li aria-current="page" className="text-slate-300">検索</li>
@@ -70,7 +75,7 @@ function NoResults() {
         <li>・語を減らすと見つかりやすくなります（複数の語はすべてを含む事案を探します）</li>
       </ul>
       <div className="flex flex-wrap justify-center gap-3 text-sm">
-        <Link href="/prefectures" className="rounded-lg px-4 py-2 font-semibold text-cyan-100 ring-1 ring-inset ring-cyan-300/30 transition hover:bg-cyan-400/10">
+        <Link href="/abuse-info/prefectures" className="rounded-lg px-4 py-2 font-semibold text-cyan-100 ring-1 ring-inset ring-cyan-300/30 transition hover:bg-cyan-400/10">
           都道府県から探す
         </Link>
         <Link href="/#categories" className="rounded-lg px-4 py-2 font-semibold text-cyan-100 ring-1 ring-inset ring-cyan-300/30 transition hover:bg-cyan-400/10">

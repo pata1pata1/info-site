@@ -5,7 +5,7 @@ import { JapanMapIcon } from "@/components/info/JapanMapIcon";
 export function PrefectureSearchCard() {
   return (
     <Link
-      href="/prefectures"
+      href="/abuse-info/prefectures"
       className="panel panel-glow group flex items-center gap-4 overflow-hidden rounded-xl p-5 sm:gap-5 sm:px-6"
     >
       <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-cyan-500/10 text-cyan-300 ring-1 ring-inset ring-cyan-400/25">

@@ -3,11 +3,12 @@ import Link from "next/link";
 import { JapanMapIcon } from "@/components/info/JapanMapIcon";
 import { listCasesByPrefecture } from "@/lib/cases/by-prefecture";
 import { OTHER_AREA, prefectureAreas } from "@/lib/prefectures";
+import { abuseSection } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "都道府県から探す",
   description: "掲載情報を都道府県別に一覧できます。動物虐待者情報・悪徳動物関連事業者・優良動物関連事業者のすべてを含みます。",
-  alternates: { canonical: "/prefectures" },
+  alternates: { canonical: "/abuse-info/prefectures" },
 };
 
 export default async function Page() {
@@ -25,9 +26,13 @@ export default async function Page() {
         />
         <div className="relative mx-auto max-w-6xl px-4 py-10 md:py-14">
           <nav aria-label="パンくずリスト" className="text-xs text-slate-500">
-            <ol className="flex items-center gap-1.5">
+            <ol className="flex flex-wrap items-center gap-1.5">
               <li>
                 <Link href="/" className="transition-colors hover:text-cyan-200">TOP</Link>
+              </li>
+              <li aria-hidden="true" className="text-slate-600">/</li>
+              <li>
+                <Link href={abuseSection.href} className="transition-colors hover:text-cyan-200">{abuseSection.name}</Link>
               </li>
               <li aria-hidden="true" className="text-slate-600">/</li>
               <li aria-current="page" className="text-slate-300">都道府県から探す</li>
@@ -60,7 +65,7 @@ export default async function Page() {
                 return (
                   <li key={prefecture.slug}>
                     <Link
-                      href={`/prefectures/${prefecture.slug}`}
+                      href={`/abuse-info/prefectures/${prefecture.slug}`}
                       className="panel panel-glow group flex items-center justify-between rounded-lg px-4 py-3 text-sm"
                     >
                       <span className={`font-semibold transition-colors group-hover:text-cyan-100 ${count > 0 ? "text-slate-100" : "text-slate-400"}`}>
@@ -85,7 +90,7 @@ export default async function Page() {
             <span className="h-px flex-1 bg-gradient-to-r from-line-strong to-transparent" aria-hidden="true" />
           </div>
           <Link
-            href={`/prefectures/${OTHER_AREA.slug}`}
+            href={`/abuse-info/prefectures/${OTHER_AREA.slug}`}
             className="panel panel-glow group flex flex-wrap items-center justify-between gap-2 rounded-lg px-4 py-3 text-sm"
           >
             <span className="text-slate-300 transition-colors group-hover:text-cyan-100">

@@ -1,9 +1,10 @@
 import { JapanMapIcon } from "@/components/info/JapanMapIcon";
 import { SearchForm } from "@/components/search/SearchForm";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { RichText } from "@/components/ui/RichText";
 import type { HomeContent } from "@/lib/cms/types";
+import { abuseSection } from "@/lib/site";
 
+/** 動物虐待者情報のTOP（/abuse-info）のヒーロー */
 export function HeroSection({ home }: { home: HomeContent }) {
   return (
     <section className="relative overflow-hidden border-b border-line bg-section">
@@ -23,20 +24,17 @@ export function HeroSection({ home }: { home: HomeContent }) {
         </span>
 
         <h1 className="mt-6 text-4xl font-bold tracking-wide text-slate-50 md:text-6xl">
-          {home.siteName}
+          {abuseSection.name}
         </h1>
         <div className="glow-line mt-6 w-40 md:w-56" aria-hidden="true" />
-        <p className="mt-6 text-lg font-medium tracking-[0.15em] text-cyan-100 md:text-2xl">
-          {home.tagline}
-        </p>
-        <RichText source={home.description} className="mt-6 max-w-2xl text-sm leading-relaxed text-slate-300 md:text-base" />
+        <p className="mt-6 max-w-2xl text-sm leading-relaxed text-slate-300 md:text-base">{abuseSection.description}</p>
 
         {/* スマホでは縦に並べて幅をそろえ、sm 以上では横並び */}
         <div className="mt-10 flex w-full max-w-xs flex-col gap-3 sm:w-auto sm:max-w-none sm:flex-row sm:flex-wrap sm:justify-center">
           <ButtonLink href="#categories" variant="primary" icon={<GridIcon />}>
             カテゴリから探す
           </ButtonLink>
-          <ButtonLink href="/prefectures" icon={<JapanMapIcon />}>
+          <ButtonLink href="/abuse-info/prefectures" icon={<JapanMapIcon />}>
             都道府県から探す
           </ButtonLink>
           <ButtonLink href="#recent" icon={<ClockIcon />}>

@@ -6,7 +6,7 @@ import { getCase } from "@/lib/cases";
  * page.tsx の notFound() は読み込み中画面のストリーミング開始後になり、ステータスが 200 のままになる。
  * getCase は cache() 済みなので、page.tsx・generateMetadata と合わせても DB の取得は1回。
  */
-export default async function Layout(props: LayoutProps<"/animal-abuse/[slug]">) {
+export default async function Layout(props: LayoutProps<"/abuse-info/animal-abuse/[slug]">) {
   const { slug } = await props.params;
   if (!(await getCase("animal-abuse", slug))) notFound();
   return props.children;

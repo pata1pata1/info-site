@@ -2,7 +2,7 @@ import Link from "next/link";
 import { RichText } from "@/components/ui/RichText";
 import { listCaseSummaries } from "@/lib/cases";
 import { getSiteContent } from "@/lib/cms/content";
-import { getCategory, type CategorySlug } from "@/lib/site";
+import { abuseSection, getCategory, type CategorySlug } from "@/lib/site";
 import { InfoCardGrid } from "./InfoCardGrid";
 import { CategoryIcon } from "./CategoryIcon";
 import { CaseNotice } from "@/components/case/CaseNotice";
@@ -23,9 +23,13 @@ export async function CategoryPage({ slug }: { slug: CategorySlug }) {
         />
         <div className="relative mx-auto max-w-6xl px-4 py-10 md:py-14">
           <nav aria-label="パンくずリスト" className="text-xs text-slate-500">
-            <ol className="flex items-center gap-1.5">
+            <ol className="flex flex-wrap items-center gap-1.5">
               <li>
                 <Link href="/" className="transition-colors hover:text-cyan-200">TOP</Link>
+              </li>
+              <li aria-hidden="true" className="text-slate-600">/</li>
+              <li>
+                <Link href={abuseSection.href} className="transition-colors hover:text-cyan-200">{abuseSection.name}</Link>
               </li>
               <li aria-hidden="true" className="text-slate-600">/</li>
               <li aria-current="page" className="text-slate-300">{text.title}</li>

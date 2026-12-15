@@ -86,7 +86,7 @@ export default async function AdminComments(props: PageProps<"/admin/comments">)
                 {c.is_hidden && <span className="rounded-full bg-rose-400/10 px-2 py-0.5 text-rose-200 ring-1 ring-inset ring-rose-300/30">非公開</span>}
                 <span className="font-mono text-slate-500">{dateTime.format(new Date(c.created_at))}</span>
                 <span className="text-slate-400">{nameById.get(c.user_id) || "登録ユーザー"}</span>
-                <a href={`/${key}`} target="_blank" className="ml-auto truncate text-cyan-300 hover:text-cyan-200">
+                <a href={`/abuse-info/${key}`} target="_blank" className="ml-auto truncate text-cyan-300 hover:text-cyan-200">
                   {titleByKey.get(key) ?? key} ↗
                 </a>
               </div>

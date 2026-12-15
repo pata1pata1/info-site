@@ -2,7 +2,7 @@ import type { PageSlug, PublishStatus } from "../cms/types";
 
 /** 管理画面で編集できる固定ページの名称 */
 export const pageLabels: Record<PageSlug, string> = {
-  home: "TOPページ・サイト共通（サイト名・キャッチフレーズ等）",
+  home: "サイト共通（サイト名・キャッチフレーズ等）・動物虐待者情報TOP",
   "animal-abuse": "カテゴリ：動物虐待者情報",
   "bad-business": "カテゴリ：悪徳動物関連事業者",
   "good-business": "カテゴリ：優良動物関連事業者",

@@ -111,7 +111,7 @@ export async function postComment(_prev: CommentFormState, formData: FormData): 
 
   const failed = await uploadAttachments(supabase, comment.id, prepared.images);
 
-  revalidatePath(`/${category}/${slug}`);
+  revalidatePath(`/abuse-info/${category}/${slug}`);
   if (failed > 0) {
     return {
       ok: true,

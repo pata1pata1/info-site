@@ -6,7 +6,7 @@ import { StatusBadge } from "@/components/info/StatusBadge";
 import type { Case, Source } from "@/lib/cases";
 import { formatDate, formatDateJa } from "@/lib/format";
 import { getSiteContent } from "@/lib/cms/content";
-import { getCategory } from "@/lib/site";
+import { abuseSection, getCategory } from "@/lib/site";
 import { getCurrentUser } from "@/lib/supabase/server";
 import { getAnimalPoliceNoteForViewer } from "@/lib/admin/case-admin-notes";
 import { RichText } from "@/components/ui/RichText";
@@ -61,6 +61,10 @@ export async function CaseDetail({ item, children }: Props) {
             <ol className="flex flex-wrap items-center gap-1.5">
               <li>
                 <Link href="/" className="transition-colors hover:text-cyan-200">TOP</Link>
+              </li>
+              <li aria-hidden="true" className="text-slate-600">/</li>
+              <li>
+                <Link href={abuseSection.href} className="transition-colors hover:text-cyan-200">{abuseSection.name}</Link>
               </li>
               <li aria-hidden="true" className="text-slate-600">/</li>
               <li>

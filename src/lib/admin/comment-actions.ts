@@ -23,7 +23,7 @@ export async function updateComment(_prev: ActionState, formData: FormData): Pro
       .select("category, case_slug")
       .single();
     if (error) throw error;
-    revalidatePath(`/${data.category}/${data.case_slug}`);
+    revalidatePath(`/abuse-info/${data.category}/${data.case_slug}`);
   } catch (e) {
     console.error("[admin] updateComment failed", e);
     return { ok: false, message: "更新に失敗しました。" };
@@ -47,7 +47,7 @@ export async function deleteComment(id: string): Promise<ActionState> {
     }
     const { error } = await supabase.from("comments").delete().eq("id", id);
     if (error) throw error;
-    if (comment) revalidatePath(`/${comment.category}/${comment.case_slug}`);
+    if (comment) revalidatePath(`/abuse-info/${comment.category}/${comment.case_slug}`);
   } catch (e) {
     console.error("[admin] deleteComment failed", e);
     return { ok: false, message: "削除に失敗しました。" };

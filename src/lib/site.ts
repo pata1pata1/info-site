@@ -1,11 +1,37 @@
 /** サイト名などの初期値（Supabase 接続後は管理画面の「TOP・カテゴリ」で編集した内容が優先される） */
 export const siteConfig = {
-  name: "スキャムオブザーブ",
-  tagline: "動物が生きやすい社会へ",
+  name: "アニマルハピネス",
+  tagline: "動物に幸せの権利を",
   shortName: "info-site",
   description:
-    "スキャムオブザーブは、動物に危害を加える動物虐待者に関する情報や、動物関連事業者（ペットショップ・ブリーダー・保護団体など）の評判・実態に関する情報を掲載する情報サイトです。",
+    "アニマルハピネスは、動物が幸せに暮らせる社会を目指す情報サイトです。動物に危害を加える動物虐待者に関する情報や、動物関連事業者（ペットショップ・ブリーダー・保護団体など）の評判・実態に関する情報などを掲載しています。",
 };
+
+/** サイト内のコンテンツ（TOPページの直下に並ぶページ） */
+export type SiteSection = {
+  href: string;
+  name: string;
+  description: string;
+  /** 準備中（中身のない仮ページ） */
+  comingSoon?: boolean;
+  /** このページの配下として扱うパス（ナビの現在地表示に使う） */
+  match: string[];
+};
+
+/** 動物虐待者情報（カテゴリ一覧・都道府県・検索・個別ページをまとめたコンテンツ） */
+export const abuseSection: SiteSection = {
+  href: "/abuse-info",
+  name: "動物虐待者情報",
+  description:
+    "動物虐待者に関する事案や、悪徳・優良な動物関連事業者の情報を、報道・公的機関の発表などをもとに掲載しています。",
+  match: ["/abuse-info"],
+};
+
+export const siteSections: SiteSection[] = [
+  { href: "/page-01", name: "ページ01", description: "準備中です。", comingSoon: true, match: ["/page-01"] },
+  { href: "/page-02", name: "ページ02", description: "準備中です。", comingSoon: true, match: ["/page-02"] },
+  abuseSection,
+];
 
 /** 検索エンジン向けの正規 URL（metadataBase・canonical・sitemap・robots.txt）の基準 */
 export const siteUrl = "https://info-site-chi.vercel.app";
@@ -14,7 +40,7 @@ export type CategorySlug = "animal-abuse" | "bad-business" | "good-business";
 
 export type Category = {
   slug: CategorySlug;
-  href: `/${CategorySlug}`;
+  href: `/abuse-info/${CategorySlug}`;
   name: string;
   shortName: string;
   description: string;
@@ -29,7 +55,7 @@ export type Category = {
 export const categories: Category[] = [
   {
     slug: "animal-abuse",
-    href: "/animal-abuse",
+    href: "/abuse-info/animal-abuse",
     name: "動物虐待者情報",
     shortName: "虐待者情報",
     description:
@@ -42,7 +68,7 @@ export const categories: Category[] = [
   },
   {
     slug: "bad-business",
-    href: "/bad-business",
+    href: "/abuse-info/bad-business",
     name: "悪徳動物関連事業者",
     shortName: "悪徳事業者",
     description:
@@ -55,7 +81,7 @@ export const categories: Category[] = [
   },
   {
     slug: "good-business",
-    href: "/good-business",
+    href: "/abuse-info/good-business",
     name: "優良動物関連事業者",
     shortName: "優良事業者",
     description:
@@ -74,7 +100,7 @@ export function getCategory(slug: CategorySlug): Category {
   return category;
 }
 
-export const navItems: { href: string; label: string }[] = [
+export const navItems: { href: string; label: string; match?: string[] }[] = [
   { href: "/", label: "TOP" },
-  ...categories.map((c) => ({ href: c.href, label: c.name })),
+  ...siteSections.map((s) => ({ href: s.href, label: s.name, match: s.match })),
 ];

@@ -17,7 +17,7 @@ type Props = {
 export async function CommentSection({ category, slug }: Props) {
   const configured = isSupabaseConfigured();
   const [user, comments] = await Promise.all([getCurrentUser(), getPublicComments(category, slug)]);
-  const path = `/${category}/${slug}`;
+  const path = `/abuse-info/${category}/${slug}`;
 
   return (
     <DetailSection title="情報提供コメント" en="USER REPORTS">

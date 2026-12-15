@@ -12,14 +12,14 @@ export const metadata: Metadata = { title: "TOP・カテゴリの編集" };
 const homeFields: PageField[] = [
   { group: "サイト共通", name: "siteName", label: "サイト名", kind: "text", required: true, hint: "ヘッダー・フッター・ブラウザのタブに表示されます。" },
   { group: "サイト共通", name: "tagline", label: "キャッチフレーズ", kind: "text", required: true },
-  { group: "サイト共通", name: "description", label: "サイト説明文", kind: "rich", hint: "TOPページ上部とフッターに表示されます。" },
+  { group: "サイト共通", name: "description", label: "サイト説明文", kind: "rich", hint: "サイトTOPページ上部とフッターに表示されます。" },
   { group: "サイト共通", name: "footerNote", label: "フッターの注記", kind: "rich" },
-  { group: "TOPページのセクション", name: "categoriesTitle", label: "「カテゴリ」見出し", kind: "text", required: true },
-  { group: "TOPページのセクション", name: "categoriesDescription", label: "「カテゴリ」説明文", kind: "rich" },
-  { group: "TOPページのセクション", name: "recentTitle", label: "「最近追加された情報」見出し", kind: "text", required: true },
-  { group: "TOPページのセクション", name: "recentDescription", label: "「最近追加された情報」説明文", kind: "rich" },
-  { group: "TOPページのセクション", name: "newsTitle", label: "「お知らせ」見出し", kind: "text", required: true },
-  { group: "TOPページのセクション", name: "newsDescription", label: "「お知らせ」説明文", kind: "rich" },
+  { group: "サイト共通", name: "newsTitle", label: "「お知らせ」見出し", kind: "text", required: true },
+  { group: "サイト共通", name: "newsDescription", label: "「お知らせ」説明文", kind: "rich" },
+  { group: "動物虐待者情報TOPのセクション", name: "categoriesTitle", label: "「カテゴリ」見出し", kind: "text", required: true },
+  { group: "動物虐待者情報TOPのセクション", name: "categoriesDescription", label: "「カテゴリ」説明文", kind: "rich" },
+  { group: "動物虐待者情報TOPのセクション", name: "recentTitle", label: "「最近追加された情報」見出し", kind: "text", required: true },
+  { group: "動物虐待者情報TOPのセクション", name: "recentDescription", label: "「最近追加された情報」説明文", kind: "rich" },
 ];
 
 const categoryFields: PageField[] = [
@@ -60,7 +60,7 @@ export default async function AdminPageEdit(props: PageProps<"/admin/pages/[slug
         slug={pageSlug}
         fields={pageSlug === "home" ? homeFields : categoryFields}
         initial={initial}
-        publicPath={pageSlug === "home" ? "/" : `/${pageSlug}`}
+        publicPath={pageSlug === "home" ? "/" : `/abuse-info/${pageSlug}`}
       />
     </div>
   );

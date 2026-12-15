@@ -7,23 +7,23 @@ import { getCase, listCaseSlugs } from "@/lib/cases";
 import { toPlainText } from "@/lib/richtext";
 
 export async function generateStaticParams() {
-  return (await listCaseSlugs("animal-abuse")).map((slug) => ({ slug }));
+  return (await listCaseSlugs("bad-business")).map((slug) => ({ slug }));
 }
 
-export async function generateMetadata(props: PageProps<"/animal-abuse/[slug]">): Promise<Metadata> {
+export async function generateMetadata(props: PageProps<"/abuse-info/bad-business/[slug]">): Promise<Metadata> {
   const { slug } = await props.params;
-  const item = await getCase("animal-abuse", slug);
+  const item = await getCase("bad-business", slug);
   if (!item) return {};
   return {
     title: item.title,
     description: toPlainText(item.summary),
-    alternates: { canonical: `/animal-abuse/${item.slug}` },
+    alternates: { canonical: `/abuse-info/bad-business/${item.slug}` },
   };
 }
 
-export default async function Page(props: PageProps<"/animal-abuse/[slug]">) {
+export default async function Page(props: PageProps<"/abuse-info/bad-business/[slug]">) {
   const { slug } = await props.params;
-  const item = await getCase("animal-abuse", slug);
+  const item = await getCase("bad-business", slug);
   if (!item) notFound();
 
   return (

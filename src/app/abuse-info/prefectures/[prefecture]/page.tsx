@@ -6,7 +6,7 @@ import { InfoCardGrid } from "@/components/info/InfoCardGrid";
 import { JapanMapIcon } from "@/components/info/JapanMapIcon";
 import { listCasesByPrefecture } from "@/lib/cases/by-prefecture";
 import { getPrefecture, OTHER_AREA, prefectures } from "@/lib/prefectures";
-import { categories } from "@/lib/site";
+import { abuseSection, categories } from "@/lib/site";
 
 // 47都道府県と「その他・広域」以外の URL は 404
 export const dynamicParams = false;
@@ -19,18 +19,18 @@ function resolveArea(slug: string) {
   return slug === OTHER_AREA.slug ? OTHER_AREA : getPrefecture(slug);
 }
 
-export async function generateMetadata(props: PageProps<"/prefectures/[prefecture]">): Promise<Metadata> {
+export async function generateMetadata(props: PageProps<"/abuse-info/prefectures/[prefecture]">): Promise<Metadata> {
   const { prefecture } = await props.params;
   const area = resolveArea(prefecture);
   if (!area) return {};
   return {
     title: `${area.name}の掲載情報`,
     description: `${area.name}に関する動物虐待者情報・悪徳動物関連事業者・優良動物関連事業者の掲載情報の一覧です。`,
-    alternates: { canonical: `/prefectures/${area.slug}` },
+    alternates: { canonical: `/abuse-info/prefectures/${area.slug}` },
   };
 }
 
-export default async function Page(props: PageProps<"/prefectures/[prefecture]">) {
+export default async function Page(props: PageProps<"/abuse-info/prefectures/[prefecture]">) {
   const { prefecture } = await props.params;
   const area = resolveArea(prefecture);
   if (!area) notFound();
@@ -54,7 +54,11 @@ export default async function Page(props: PageProps<"/prefectures/[prefecture]">
               </li>
               <li aria-hidden="true" className="text-slate-600">/</li>
               <li>
-                <Link href="/prefectures" className="transition-colors hover:text-cyan-200">都道府県から探す</Link>
+                <Link href={abuseSection.href} className="transition-colors hover:text-cyan-200">{abuseSection.name}</Link>
+              </li>
+              <li aria-hidden="true" className="text-slate-600">/</li>
+              <li>
+                <Link href="/abuse-info/prefectures" className="transition-colors hover:text-cyan-200">都道府県から探す</Link>
               </li>
               <li aria-hidden="true" className="text-slate-600">/</li>
               <li aria-current="page" className="text-slate-300">{area.name}</li>

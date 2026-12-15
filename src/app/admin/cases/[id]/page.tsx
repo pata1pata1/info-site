@@ -49,7 +49,7 @@ export default async function AdminCaseEdit(props: PageProps<"/admin/cases/[id]"
         <p className="mt-1 flex flex-wrap gap-x-4 text-xs text-slate-500">
           <span>公開状態：{publishStatusLabels[row.publish_status]}</span>
           {row.publish_status === "published" && (
-            <a href={`/${row.category}/${row.slug}`} target="_blank" className="text-cyan-300 hover:text-cyan-200">
+            <a href={`/abuse-info/${row.category}/${row.slug}`} target="_blank" className="text-cyan-300 hover:text-cyan-200">
               公開ページを見る ↗
             </a>
           )}

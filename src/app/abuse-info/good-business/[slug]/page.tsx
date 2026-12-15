@@ -10,18 +10,18 @@ export async function generateStaticParams() {
   return (await listCaseSlugs("good-business")).map((slug) => ({ slug }));
 }
 
-export async function generateMetadata(props: PageProps<"/good-business/[slug]">): Promise<Metadata> {
+export async function generateMetadata(props: PageProps<"/abuse-info/good-business/[slug]">): Promise<Metadata> {
   const { slug } = await props.params;
   const item = await getCase("good-business", slug);
   if (!item) return {};
   return {
     title: item.title,
     description: toPlainText(item.summary),
-    alternates: { canonical: `/good-business/${item.slug}` },
+    alternates: { canonical: `/abuse-info/good-business/${item.slug}` },
   };
 }
 
-export default async function Page(props: PageProps<"/good-business/[slug]">) {
+export default async function Page(props: PageProps<"/abuse-info/good-business/[slug]">) {
   const { slug } = await props.params;
   const item = await getCase("good-business", slug);
   if (!item) notFound();
