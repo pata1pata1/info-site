@@ -99,8 +99,8 @@ body {
 }
 
 /*
- * TOPヒーローの背景（淡い水色と緑のやわらかいグラデーション）。
- * 以前の濃紺デュオトーン画像（public/images/hero-dog.webp）は明るいテーマに合わないため使っていない。
+ * 動物虐待者情報TOP（/abuse-info）のヒーロー背景（淡い水色と緑のやわらかいグラデーション）。
+ * サイトTOPは写真（public/images/hero-top.webp）を使う。
  */
 @utility hero-art {
   background:
