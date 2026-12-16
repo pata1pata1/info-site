@@ -59,13 +59,13 @@ export default async function Home() {
           <h2 id="tiktok-title" className="text-balance text-lg font-bold text-slate-50 md:text-3xl">
             <span aria-hidden="true">🐾 </span><span className="inline-block">TikTokグループチャット</span> <span className="block text-cyan-100 md:inline">メンバー募集中！</span>
           </h2>
-          <p className="mt-5 text-balance text-lg font-bold">動物たちの未来を、一緒に変えていきませんか？</p>
+          <p className="mt-5 text-balance text-lg font-bold">動物たちの未来を一緒に変えていきませんか？</p>
           <p className="mt-3">
             動物虐待をなくしたい。<br />
             小さな命を守りたい。<br />
             そんな想いを持つ仲間を募集しています。
           </p>
-          <p className="mt-4 font-bold text-cyan-100">一人ひとりの想いを、大きな力に。</p>
+          <p className="mt-4 font-bold text-cyan-100">一人ひとりの想いを大きな力に。</p>
 
           <div className="my-8 grid gap-5 text-left md:grid-cols-2">
             <div className="rounded-2xl border border-line bg-panel p-6">
@@ -73,19 +73,19 @@ export default async function Home() {
                 <span className="mb-2 block text-amber-100"><span aria-hidden="true">☀️ </span>1組</span>
                 元気いっぱい！アクティブクラス
               </h3>
-              <p className="mt-2">元気いっぱいで、積極的に活動される方が多い、明るく活気あふれるクラスです。</p>
+              <p className="mt-2">元気いっぱいで積極的に活動される方が多い、明るく活気あふれるクラスです。</p>
             </div>
             <div className="rounded-2xl border border-line bg-panel p-6">
               <h3 className="text-lg font-bold text-slate-50">
                 <span className="mb-2 block text-cyan-100"><span aria-hidden="true">🌸 </span>2組</span>
                 優しさあふれる穏やかクラス
               </h3>
-              <p className="mt-2">心優しく、おしとやかな女性が多い、温かく穏やかな雰囲気のクラスです。</p>
+              <p className="mt-2">心優しくおしとやかな女性が多い、温かく穏やかな雰囲気のクラスです。</p>
             </div>
           </div>
 
-          <p>どちらのクラスも、動物たちを想う気持ちは同じ。</p>
-          <p className="mt-2 text-balance font-bold text-slate-50">自分に合ったクラスで、無理なく、楽しく、一緒に活動しませんか？</p>
+          <p>どちらのクラスも動物たちを想う気持ちは同じ。</p>
+          <p className="mt-2 text-balance font-bold text-slate-50">自分に合ったクラスで、無理なく楽しく一緒に活動しませんか？</p>
           <p className="mt-4 text-balance text-cyan-100"><span aria-hidden="true">🐾 </span>皆さまのご参加を心よりお待ちしています。</p>
         </div>
       </section>
