@@ -73,14 +73,14 @@ export default async function Home() {
                 <span className="mb-2 block text-amber-100"><span aria-hidden="true">☀️ </span>1組</span>
                 元気いっぱい！アクティブクラス
               </h3>
-              <p className="mt-2">元気いっぱいで積極的に活動される方が多い、明るく活気あふれるクラスです。</p>
+              <p className="mt-2">元気いっぱいで積極的に活動される方が多い！明るく活気あふれるクラスです。</p>
             </div>
             <div className="rounded-2xl border border-line bg-panel p-6">
               <h3 className="text-lg font-bold text-slate-50">
                 <span className="mb-2 block text-cyan-100"><span aria-hidden="true">🌸 </span>2組</span>
                 優しさあふれる穏やかクラス
               </h3>
-              <p className="mt-2">心優しくおしとやかな女性が多い、温かく穏やかな雰囲気のクラスです。</p>
+              <p className="mt-2">心優しくおしとやかな女性が多い！温かく穏やかな雰囲気のクラスです。</p>
             </div>
           </div>
 
