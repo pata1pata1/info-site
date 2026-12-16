@@ -13,9 +13,6 @@ const styles: Record<CaseStatus, string> = {
   行政指導: "bg-sky-400/10 text-sky-200 ring-sky-300/25",
   行政処分: "bg-orange-400/10 text-orange-200 ring-orange-300/25",
   その他: "bg-slate-400/10 text-slate-300 ring-slate-400/25",
-  公的表彰: "bg-emerald-400/10 text-emerald-200 ring-emerald-300/30",
-  公的認定: "bg-emerald-400/10 text-emerald-200 ring-emerald-300/30",
-  第三者認証: "bg-teal-400/10 text-teal-200 ring-teal-300/30",
 };
 
 export function StatusBadge({ status }: { status: CaseStatus }) {

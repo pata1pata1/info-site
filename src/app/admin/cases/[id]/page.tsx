@@ -24,7 +24,7 @@ export default async function AdminCaseEdit(props: PageProps<"/admin/cases/[id]"
   const searchParams = await props.searchParams;
 
   const [{ data }, images, content, animalPolice] = await Promise.all([
-    supabase.from("cases").select("*, case_sources(*), case_timeline_events(*), case_facts(*)").eq("id", id).maybeSingle(),
+    supabase.from("cases").select("*, case_sources(*), case_timeline_events(*), case_facts(*)").in("category", categories.map((c) => c.slug)).eq("id", id).maybeSingle(),
     supabase.from("case_images").select("id, storage_path, alt, caption, source_name, source_url").eq("case_id", id).order("sort_order"),
     getSiteContent(),
     getAnimalPoliceNote(supabase, id),

@@ -25,7 +25,7 @@ type Props = {
 /**
  * 個別情報ページ共通のテンプレート。
  * パンくず → カテゴリ・ステータス → タイトル → 案件画像ギャラリー → 基本情報（名前・地域・発生日）
- * → 事件内容（優良事業者は「掲載内容」。概要を含む） → 現在の状況 → 情報提供コメント → 時系列 → 情報源・参考資料 → NOTICE / 掲載方針
+ * → 事件内容（概要を含む） → 現在の状況 → 情報提供コメント → 時系列 → 情報源・参考資料 → NOTICE / 掲載方針
  * 時系列・情報源・参考資料はログイン中のみ表示する（未ログイン時は見出しごと出さない）
  * 「アニマルポリス」は管理者のみ、事件内容の直前に表示する（管理者専用テーブル case_admin_notes から取得）
  */
@@ -43,8 +43,7 @@ export async function CaseDetail({ item, children }: Props) {
   const subjectName = item.category === "animal-abuse" ? item.personName : item.businessName;
   // 発生日は動物虐待者情報の案件データにのみある
   const occurredAt = item.category === "animal-abuse" ? item.occurredAt : undefined;
-  // 優良事業者は「事件」ではないため見出しを変える
-  const detailHeading = item.category === "good-business" ? { title: "掲載内容", en: "LISTING DETAILS" } : { title: "事件内容", en: "CASE DETAILS" };
+  const detailHeading = { title: "事件内容", en: "CASE DETAILS" };
   // 未ログイン時は情報源を渡さず、本文中の [1] などの参照も出さない
   const sources = isLoggedIn ? item.sources : [];
 

@@ -1,5 +1,5 @@
 import type { CategorySlug } from "../site";
-import type { Case, CaseStatus, Certification } from "./types";
+import type { Case, CaseStatus } from "./types";
 
 export { CASE_IMAGE_BUCKET } from "../media/config";
 
@@ -91,12 +91,6 @@ export function rowToCase(row: CaseRow, publicUrl: (path: string) => string): Ca
           sort_order: 0,
         }]
       : []);
-  const certifications: Certification[] = (row.certifications ?? []).map((c) => ({
-    name: c.name,
-    grantor: c.grantor,
-    date: c.date,
-    sourceIds: c.sourceKeys ?? [],
-  }));
 
   const base = {
     id: row.id,
@@ -157,17 +151,6 @@ export function rowToCase(row: CaseRow, publicUrl: (path: string) => string): Ca
         issues: row.issues,
         administrativeActions: row.administrative_actions,
         legalProgress: row.legal_progress,
-      };
-    case "good-business":
-      return {
-        ...base,
-        category: "good-business",
-        status: row.case_status as never,
-        businessName: row.business_name ?? "",
-        businessType: row.business_type ?? "",
-        initiatives: row.initiatives,
-        listingReason: row.listing_reason ?? "",
-        certifications,
       };
   }
 }

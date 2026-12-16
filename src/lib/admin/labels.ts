@@ -5,7 +5,6 @@ export const pageLabels: Record<PageSlug, string> = {
   home: "サイト共通（サイト名・キャッチフレーズ等）・動物虐待者情報TOP",
   "animal-abuse": "カテゴリ：動物虐待者情報",
   "bad-business": "カテゴリ：悪徳動物関連事業者",
-  "good-business": "カテゴリ：優良動物関連事業者",
 };
 
 /** 公開状態バッジの配色 */

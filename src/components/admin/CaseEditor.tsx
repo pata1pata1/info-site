@@ -78,7 +78,7 @@ export function CaseEditor({ initial, categoryLabels, imagesSlot, animalPoliceLo
       <ActionResult state={shownState} />
 
       {/* ── 公開ページの表示順に合わせて並べる ─────────────────────────────
-          1 基本情報 → 2 事案画像 → アニマルポリス（管理者のみ表示） → 3 事件内容（優良事業者は掲載内容） → 4 現在の状況
+          1 基本情報 → 2 事案画像 → アニマルポリス（管理者のみ表示） → 3 事件内容 → 4 現在の状況
           →（公開ページではここに情報提供コメント）→ 5 時系列 → 6 情報源・参考資料 → 7 掲載方針
           → 公開ページに表示しない管理項目 → 保存バー */}
 
@@ -161,7 +161,7 @@ export function CaseEditor({ initial, categoryLabels, imagesSlot, animalPoliceLo
       </Fieldset>
 
       <Fieldset
-        legend={v.category === "good-business" ? "3. 掲載内容" : "3. 事件内容"}
+        legend="3. 事件内容"
         description={
           v.category === "animal-abuse"
             ? "公開ページでは「事件名（タイトル）・対象となった動物・ステータス・概要」の順に表示されます。事件名とステータスは基本情報で編集します。"
@@ -184,30 +184,6 @@ export function CaseEditor({ initial, categoryLabels, imagesSlot, animalPoliceLo
           <>
             <LinesField label="問題となった内容（1行に1項目）" value={v.issues} onChange={(x) => set("issues", x)} />
             <LinesField label="行政処分（1行に1項目。空欄なら「情報源に記載なし」と表示）" value={v.administrative_actions} onChange={(x) => set("administrative_actions", x)} />
-          </>
-        )}
-        {v.category === "good-business" && (
-          <>
-            <LinesField label="取り組み内容（1行に1項目）" value={v.initiatives} onChange={(x) => set("initiatives", x)} />
-            <Field label="掲載理由">
-              <textarea {...text("listing_reason")} rows={2} className={inputClass} />
-            </Field>
-            <ListEditor
-              title="認定・表彰等"
-              items={v.certifications}
-              onChange={(x) => set("certifications", x)}
-              create={() => ({ name: "", grantor: "", date: "", sourceKeys: [] })}
-              render={(item, update) => (
-                <div className="grid gap-3 sm:grid-cols-3">
-                  <input value={item.name} onChange={(e) => update({ ...item, name: e.target.value })} placeholder="名称" className={inputClass} />
-                  <input value={item.grantor} onChange={(e) => update({ ...item, grantor: e.target.value })} placeholder="認定・表彰した機関" className={inputClass} />
-                  <input type="date" value={item.date} onChange={(e) => update({ ...item, date: e.target.value })} className={`${inputClass} [color-scheme:dark]`} />
-                  <div className="sm:col-span-3">
-                    <SourcePicker sources={v.sources} selected={item.sourceKeys} onChange={(keys) => update({ ...item, sourceKeys: keys })} />
-                  </div>
-                </div>
-              )}
-            />
           </>
         )}
         <RichTextEditor label="概要" value={v.summary} onChange={(x) => set("summary", x)} rows={5} hint="一覧カードには記号を除いた文章が表示されます。" />

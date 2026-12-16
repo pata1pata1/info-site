@@ -64,16 +64,12 @@ export type BadBusinessStatus =
   | "有罪判決"
   | "その他";
 
-/** 優良動物関連事業者の掲載根拠の種類 */
-export type GoodBusinessStatus = "公的表彰" | "公的認定" | "第三者認証" | "報道";
-
-export type CaseStatus = AbuseStatus | BadBusinessStatus | GoodBusinessStatus;
+export type CaseStatus = AbuseStatus | BadBusinessStatus;
 
 /** カテゴリごとに選べるステータス（管理画面の選択肢・入力チェックに使う） */
 export const statusOptions = {
   "animal-abuse": ["報道", "捜査中", "逮捕", "書類送検", "起訴", "不起訴", "有罪判決", "無罪", "その他"],
   "bad-business": ["報道", "行政指導", "行政処分", "捜査中", "逮捕", "書類送検", "起訴", "有罪判決", "その他"],
-  "good-business": ["公的表彰", "公的認定", "第三者認証", "報道"],
 } as const satisfies Record<CategorySlug, readonly CaseStatus[]>;
 
 /** 案件画像（タイトル直下のギャラリーに表示。トリミングせず全体を表示する） */
@@ -137,27 +133,6 @@ export type BadBusinessCase = CaseBase & {
   legalProgress: string[];
 };
 
-export type Certification = {
-  name: string;
-  /** 認定・表彰を行った機関 */
-  grantor: string;
-  /** YYYY-MM-DD */
-  date: string;
-  sourceIds: string[];
-};
-
-export type GoodBusinessCase = CaseBase & {
-  category: "good-business";
-  status: GoodBusinessStatus;
-  businessName: string;
-  businessType: string;
-  /** 取り組み内容 */
-  initiatives: string[];
-  /** 掲載理由 */
-  listingReason: string;
-  certifications: Certification[];
-};
-
-export type Case = AnimalAbuseCase | BadBusinessCase | GoodBusinessCase;
+export type Case = AnimalAbuseCase | BadBusinessCase;
 
 export type CaseOf<C extends CategorySlug> = Extract<Case, { category: C }>;

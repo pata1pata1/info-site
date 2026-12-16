@@ -46,7 +46,6 @@ export type PageContentMap = {
   home: HomeContent;
   "animal-abuse": CategoryContent;
   "bad-business": CategoryContent;
-  "good-business": CategoryContent;
 };
 
 export type SiteContent = {

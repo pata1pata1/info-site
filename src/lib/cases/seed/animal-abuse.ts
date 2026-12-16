@@ -6,6 +6,155 @@ import type { AnimalAbuseCase } from "../types";
  */
 export const animalAbuseCases: AnimalAbuseCase[] = [
   {
+    "category": "animal-abuse",
+    "slug": "news-2026-kimotsuki-cats",
+    "title": "国道に猫6匹を置き去りにした疑いで男性を書類送検",
+    "region": "鹿児島県肝付町",
+    "animalType": "猫",
+    "status": "書類送検",
+    "summary": "鹿児島県肝付町で猫6匹を国道に置き去りにした疑いで男性が書類送検されたと報じられました。",
+    "reportedAt": "2026-12-05",
+    "statusNote": "書類送検は有罪の確定を意味しません。",
+    "currentStatus": "2026年12月11日付の報道見出しで書類送検を確認しました。その後の処分は確認できていません。",
+    "updatedAt": "2026-12-16",
+    "timeline": [
+      {
+        "date": "2026-12-05",
+        "title": "猫6匹の遺棄をめぐる刑事告発を報道",
+        "sourceIds": [
+          "s1"
+        ]
+      },
+      {
+        "date": "2026-12-08",
+        "title": "国道に猫6匹を置き去りにしたとして男性が動物愛護法違反の疑いで書類送検されたと報道",
+        "sourceIds": [
+          "s2"
+        ]
+      },
+      {
+        "date": "2026-12-11",
+        "title": "テレビ朝日も保護団体の告発と男性の書類送検を報道",
+        "sourceIds": [
+          "s3"
+        ]
+      }
+    ],
+    "facts": [
+      {
+        "text": "FNNは猫6匹の遺棄をめぐる刑事告発を報じました。",
+        "sourceIds": [
+          "s1"
+        ]
+      },
+      {
+        "text": "TBS NEWS DIGは男性が動物愛護法違反の疑いで書類送検されたと報じました。",
+        "sourceIds": [
+          "s2"
+        ]
+      },
+      {
+        "text": "テレビ朝日は保護団体の告発と男性の書類送検を報じました。",
+        "sourceIds": [
+          "s3"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "publisher": "FNNプライムオンライン",
+        "title": "【映像】猫6匹遺棄の瞬間か カメラが一部始終を撮影 映像の人物を動物愛護法違反の疑いで刑事告発 鹿児島・肝付町",
+        "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE15am9abmJyWFM2b2pVTmNnZ3hCZUZpRVhYcExQNHFzd1dPbEp6V2FOSEpyb2hQd1VvdVJqTDZmdmZlWXZqdWwxblN0ajBMZw?oc=5",
+        "publishedAt": "2026-12-05",
+        "kind": "報道"
+      },
+      {
+        "id": "s2",
+        "publisher": "TBS NEWS DIG",
+        "title": "国道にネコ6匹を置き去り…男性1人を動物愛護法違反の疑いで書類送検 保護団体が設置した防犯カメラが一部始終を撮影",
+        "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5SM0xQam1VSEJzTUs1ZlBnSWZ0TVM0SFRuWFE4czAtM01NemppYjBKT0pFMEpMMllXbXloU3N3OWJjZk54WlRxTmM1N1hwTVlfWFR5N3JHUFRmUU02WmYzVg?oc=5",
+        "publishedAt": "2026-12-08",
+        "kind": "報道"
+      },
+      {
+        "id": "s3",
+        "publisher": "テレ朝NEWS",
+        "title": "道路にネコ6匹置き去り 男性を書類送検 動物愛護法違反で保護団体が告発 鹿児島",
+        "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBhMk80UVpRM1lneTNETmluNzhWMndKbWc2QU9Uak9MNFFFTGhvTlFfak5kZzM4U1V0b09ybUFsRWlqdllZNXVOLTFoV2hYNjVjbVI5TldGX1hLTm0zeVJrVHBEMDYtMl83TVlNTHVfcjZIZw?oc=5",
+        "publishedAt": "2026-12-11",
+        "kind": "報道"
+      }
+    ],
+    "legalProgress": [
+      "書類送検（報道）"
+    ]
+  },
+  {
+    "category": "animal-abuse",
+    "slug": "news-2026-fuji-toy-poodle",
+    "title": "砂浜に飼い犬を埋めた疑いで飼い主を逮捕",
+    "region": "静岡県富士市",
+    "animalType": "犬（トイプードル）",
+    "status": "逮捕",
+    "summary": "静岡県富士市で飼い犬のトイプードルを砂浜に埋めた疑いで飼い主が逮捕されたと報じられました。飼い主は犬が死んでいると思ったと説明し、容疑を否認しています。",
+    "reportedAt": "2026-12-02",
+    "statusNote": "逮捕は有罪の確定を意味しません。",
+    "currentStatus": "2026年12月03日付の報道見出しで逮捕を確認しました。その後の処分は確認できていません。",
+    "updatedAt": "2026-12-16",
+    "timeline": [
+      {
+        "date": "2026-12-02",
+        "title": "砂浜にトイプードルを埋めた疑いで飼い主が逮捕されたと報道。飼い主は犬が死んでいると思ったと説明し、容疑を否認",
+        "sourceIds": [
+          "s1"
+        ]
+      },
+      {
+        "date": "2026-12-03",
+        "title": "通行人が犬の鳴き声に気付いたと報道",
+        "sourceIds": [
+          "s2"
+        ]
+      }
+    ],
+    "facts": [
+      {
+        "text": "静岡朝日テレビによると、飼い主は犬が死んでいると思ったと説明し、容疑を否認しています。",
+        "sourceIds": [
+          "s1"
+        ]
+      },
+      {
+        "text": "FNNによると、通行人が犬の鳴き声に気付きました。",
+        "sourceIds": [
+          "s2"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "publisher": "静岡朝日テレビ（Yahoo!ニュース）",
+        "title": "砂浜から鳴き声…首まで埋まったトイプードルが 飼い主の61歳の男を逮捕 「死んでいると思って埋葬した」容疑を否認 静岡・富士市（静岡朝日テレビ）",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9JOXI2anJ0M0NMTXlwb1Q0NEl2Y2ZWZXByUEJBaVNScGZDODQyYWhWSDFzU2dhXzhjc1pQTWRDWHZndU16R3VXSll6TmJxWEdVWVF0UUVDcklOZ2tudnJob0l5dThPdUtuTm5sNm1JX2dkdENmVXVrMlNzQjFsTlk?oc=5",
+        "publishedAt": "2026-12-02",
+        "kind": "報道"
+      },
+      {
+        "id": "s2",
+        "publisher": "FNNプライムオンライン",
+        "title": "トイプードルを砂浜に生き埋めか 鳴き声で通行人が気付く「首から上だけ出ている状態」 飼い主の男「死んでいると思って埋葬した」 動物愛護法違反の疑いで逮捕 静岡・富士市",
+        "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1US3M4OXBJamt0dFR6TjFOVWUtYTJYZlR6OGM5azZ0M3U3cmZGdFExYXZYdUZQcGxVWFA5YmxsZjF5My1jR1FPRnVZWmlsQQ?oc=5",
+        "publishedAt": "2026-12-03",
+        "kind": "報道"
+      }
+    ],
+    "legalProgress": [
+      "逮捕（報道）"
+    ]
+  },
+  {
     slug: "saitama-cat-abuse-video-2017",
     category: "animal-abuse",
     title: "猫13匹の虐待・殺傷を動画撮影し投稿した事件",

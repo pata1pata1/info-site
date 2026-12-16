@@ -14,7 +14,7 @@ const nextConfig: NextConfig = {
   },
   // 動物虐待者情報の各ページは /abuse-info 配下へ移動した。旧URL（検索エンジン・外部リンク・本文中のリンク）は恒久リダイレクトで引き継ぐ
   async redirects() {
-    return ["animal-abuse", "bad-business", "good-business", "prefectures", "search"].map((section) => ({
+    return ["animal-abuse", "bad-business", "prefectures", "search"].map((section) => ({
       source: `/${section}/:path*`,
       destination: `/abuse-info/${section}/:path*`,
       permanent: true,

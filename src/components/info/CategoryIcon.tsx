@@ -6,7 +6,6 @@ const paths: Record<CategorySlug, string> = {
   // 店舗＋バツ印
   "bad-business": "M4 10h16v10H4zM3 6h18l-1 4H4L3 6zm6 7l6 5m0-5l-6 5",
   // 店舗＋チェック
-  "good-business": "M4 10h16v10H4zM3 6h18l-1 4H4L3 6zm5.5 9l2.5 2.5 4.5-4.5",
 };
 
 export function CategoryIcon({ slug, size = 22 }: { slug: CategorySlug; size?: number }) {

@@ -1,3 +1,4 @@
+import { categories } from "@/lib/site";
 /* eslint-disable @next/next/no-img-element -- 期限付き署名URLの画像を表示する */
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -33,6 +34,7 @@ export default async function AdminComments(props: PageProps<"/admin/comments">)
   let query = supabase
     .from("comments")
     .select("id, category, case_slug, user_id, body, source_url, info_checked_at, status, is_hidden, created_at, comment_attachments(id, storage_path, is_hidden, sort_order)")
+    .in("category", categories.map((c) => c.slug))
     .order("created_at", { ascending: false })
     .limit(100);
   if (status) query = query.eq("status", status);

@@ -14,7 +14,7 @@ export function PrefectureSearchCard() {
       <div className="min-w-0 flex-1">
         <h3 className="text-lg font-bold text-slate-50">都道府県から探す</h3>
         <p className="mt-1 text-sm leading-relaxed text-slate-300">
-          47都道府県から地域を選んで、3カテゴリの掲載情報をまとめて確認できます。
+          47都道府県から地域を選んで、全カテゴリの掲載情報をまとめて確認できます。
         </p>
       </div>
       <span className="hidden shrink-0 text-sm font-semibold text-cyan-300 transition-colors group-hover:text-cyan-200 sm:inline">

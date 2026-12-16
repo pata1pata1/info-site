@@ -87,11 +87,6 @@ export function auditCase(c: AuditInput): AuditResult {
     if (blank(c.business_name)) warn("business_name", "事業者名未掲載（タイトル等で識別できるか確認）");
     if (empty(c.issues)) warn("issues", "問題となった内容が未記載");
   }
-  if (category === "good-business") {
-    if (blank(c.business_name)) error("business_name", "事業者・団体名なし");
-    if (blank(c.listing_reason) && empty(c.certifications) && empty(c.initiatives)) error("basis", "優良と判断する根拠なし");
-    if (!c.sources.some((s) => s.kind === "公的機関") && empty(c.certifications)) warn("official_source", "公的根拠の情報源なし");
-  }
 
   const errorCount = issues.filter((i) => i.level === "error").length;
   return {

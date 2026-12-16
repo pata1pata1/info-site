@@ -1,11 +1,10 @@
 import { cache } from "react";
 import { toPlainText } from "../richtext";
-import { getCategory, type CategorySlug } from "../site";
+import { categories, getCategory, type CategorySlug } from "../site";
 import { createPublicClient } from "../supabase/public";
 import { CASE_IMAGE_BUCKET, rowToCase, type CaseRow } from "./mapper";
 import { animalAbuseCases } from "./seed/animal-abuse";
 import { badBusinessCases } from "./seed/bad-business";
-import { goodBusinessCases } from "./seed/good-business";
 import type { Case, CaseOf, CaseStatus } from "./types";
 
 export type * from "./types";
@@ -31,7 +30,7 @@ export type CaseSummary = {
   updatedAt: string;
 };
 
-const seedCases: Case[] = [...animalAbuseCases, ...badBusinessCases, ...goodBusinessCases];
+const seedCases: Case[] = [...animalAbuseCases, ...badBusinessCases];
 
 const byUpdatedDesc = (a: { updatedAt: string }, b: { updatedAt: string }) => b.updatedAt.localeCompare(a.updatedAt);
 
@@ -59,7 +58,7 @@ function summarize(c: {
     updatedAt: c.updatedAt,
     ...(c.category === "animal-abuse"
       ? { subjectLabel: "人物名", subjectName: c.personName ?? "非公表" }
-      : { subjectLabel: c.category === "good-business" ? "団体名" : "事業者名", subjectName: c.businessName ?? undefined }),
+      : { subjectLabel: "事業者名", subjectName: c.businessName ?? undefined }),
   };
 }
 
@@ -86,6 +85,7 @@ export const listCaseSummaries = cache(
     let query = supabase
       .from("cases")
       .select("category, slug, title, summary, region, animal_type, case_status, content_updated_on, person_name, business_name")
+      .in("category", categories.map((c) => c.slug))
       .eq("publish_status", "published")
       .order("content_updated_on", { ascending: false })
       .order("updated_at", { ascending: false });
@@ -155,6 +155,7 @@ export const searchCaseSummaries = cache(async (terms: string[]): Promise<CaseSu
   let query = supabase
     .from("cases")
     .select("category, slug, title, summary, region, animal_type, case_status, content_updated_on, person_name, business_name")
+    .in("category", categories.map((c) => c.slug))
     .eq("publish_status", "published");
   // 語ごとに「いずれかのカラムに含む」条件を作り、語どうしは AND（.or() を重ねると AND になる）
   for (const term of terms) {

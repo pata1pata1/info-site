@@ -23,7 +23,7 @@ export const abuseSection: SiteSection = {
   href: "/abuse-info",
   name: "動物虐待者情報",
   description:
-    "動物虐待者に関する事案や、悪徳・優良な動物関連事業者の情報を、報道・公的機関の発表などをもとに掲載しています。",
+    "動物虐待者に関する事案や、悪徳動物関連事業者の情報を、報道・公的機関の発表などをもとに掲載しています。",
   match: ["/abuse-info"],
 };
 
@@ -36,7 +36,7 @@ export const siteSections: SiteSection[] = [
 /** 検索エンジン向けの正規 URL（metadataBase・canonical・sitemap・robots.txt）の基準 */
 export const siteUrl = "https://info-site-chi.vercel.app";
 
-export type CategorySlug = "animal-abuse" | "bad-business" | "good-business";
+export type CategorySlug = "animal-abuse" | "bad-business";
 
 export type Category = {
   slug: CategorySlug;
@@ -77,19 +77,6 @@ export const categories: Category[] = [
       accentBar: "bg-gradient-to-r from-orange-500 via-orange-500/40 to-transparent",
       badge: "bg-orange-500/10 text-orange-300 ring-orange-400/30",
       iconBg: "bg-orange-500/10 text-orange-400 ring-1 ring-inset ring-orange-400/25",
-    },
-  },
-  {
-    slug: "good-business",
-    href: "/abuse-info/good-business",
-    name: "優良動物関連事業者",
-    shortName: "優良事業者",
-    description:
-      "適切な飼養環境や誠実な対応で評価されている動物関連事業者の情報を掲載します。",
-    theme: {
-      accentBar: "bg-gradient-to-r from-emerald-500 via-emerald-500/40 to-transparent",
-      badge: "bg-emerald-500/10 text-emerald-300 ring-emerald-400/30",
-      iconBg: "bg-emerald-500/10 text-emerald-400 ring-1 ring-inset ring-emerald-400/25",
     },
   },
 ];

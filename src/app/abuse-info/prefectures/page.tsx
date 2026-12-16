@@ -7,7 +7,7 @@ import { abuseSection } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "都道府県から探す",
-  description: "掲載情報を都道府県別に一覧できます。動物虐待者情報・悪徳動物関連事業者・優良動物関連事業者のすべてを含みます。",
+  description: "掲載情報を都道府県別に一覧できます。動物虐待者情報・悪徳動物関連事業者のすべてを含みます。",
   alternates: { canonical: "/abuse-info/prefectures" },
 };
 
@@ -46,7 +46,7 @@ export default async function Page() {
           </div>
           <div className="mt-5 h-0.5 w-32 rounded-full bg-gradient-to-r from-cyan-400 via-cyan-400/40 to-transparent" aria-hidden="true" />
           <p className="mt-5 max-w-3xl text-sm leading-relaxed text-slate-300 md:text-base">
-            都道府県を選ぶと、その地域の掲載情報（動物虐待者情報・悪徳動物関連事業者・優良動物関連事業者）を一覧できます。
+            都道府県を選ぶと、その地域の掲載情報（動物虐待者情報・悪徳動物関連事業者）を一覧できます。
           </p>
         </div>
       </section>

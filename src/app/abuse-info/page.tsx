@@ -33,7 +33,7 @@ export default async function AbuseInfoTop() {
 
       <section id="categories" className="mx-auto max-w-6xl scroll-mt-20 px-4 pt-12">
         <SectionHeading title={home.categoriesTitle} description={home.categoriesDescription} />
-        <ul className="grid gap-5 md:grid-cols-3">
+        <ul className="grid gap-5 md:grid-cols-2">
           {categories.map((category, i) => (
             <li key={category.slug}>
               <CategoryCard category={category} content={content.categories[category.slug]} count={counts[i]} />

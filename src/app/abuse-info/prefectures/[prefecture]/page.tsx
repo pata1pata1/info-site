@@ -25,7 +25,7 @@ export async function generateMetadata(props: PageProps<"/abuse-info/prefectures
   if (!area) return {};
   return {
     title: `${area.name}の掲載情報`,
-    description: `${area.name}に関する動物虐待者情報・悪徳動物関連事業者・優良動物関連事業者の掲載情報の一覧です。`,
+    description: `${area.name}に関する動物虐待者情報・悪徳動物関連事業者の掲載情報の一覧です。`,
     alternates: { canonical: `/abuse-info/prefectures/${area.slug}` },
   };
 }
@@ -77,7 +77,7 @@ export default async function Page(props: PageProps<"/abuse-info/prefectures/[pr
             </p>
           )}
 
-          <ul className="mt-6 grid gap-3 sm:grid-cols-3">
+          <ul className="mt-6 grid gap-3 sm:grid-cols-2">
             {categories.map((category) => (
               <li key={category.slug} className="panel flex items-center gap-3 overflow-hidden rounded-xl px-4 py-3">
                 <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${category.theme.iconBg}`}>

@@ -4,7 +4,7 @@ import type { CategoryContent, HomeContent, PageSlug } from "../cms/types";
 import { requireAdminAction, type ActionState } from "./auth";
 import { revalidatePublicSite } from "./revalidate";
 
-const PAGE_SLUGS: PageSlug[] = ["home", "animal-abuse", "bad-business", "good-business"];
+const PAGE_SLUGS: PageSlug[] = ["home", "animal-abuse", "bad-business"];
 const HOME_FIELDS: (keyof HomeContent)[] = [
   "siteName", "tagline", "description", "categoriesTitle", "categoriesDescription",
   "recentTitle", "recentDescription", "newsTitle", "newsDescription", "footerNote",

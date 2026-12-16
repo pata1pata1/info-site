@@ -1,3 +1,4 @@
+import { categories } from "@/lib/site";
 import type { AdminContext } from "./auth";
 import { auditCase, type AuditResult } from "./case-audit";
 
@@ -48,7 +49,7 @@ type Row = {
  */
 export async function loadAuditedCases(supabase: AdminContext["supabase"], ids?: string[]) {
   const load = (columns: string) => {
-    let query = supabase.from("cases").select(columns).order("updated_at", { ascending: false });
+    let query = supabase.from("cases").select(columns).in("category", categories.map((c) => c.slug)).order("updated_at", { ascending: false });
     if (ids) query = query.in("id", ids);
     return query;
   };

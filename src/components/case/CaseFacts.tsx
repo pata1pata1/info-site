@@ -1,11 +1,9 @@
 import type { ReactNode } from "react";
 import type { Case } from "@/lib/cases";
 import { RichText } from "@/components/ui/RichText";
-import { formatDateJa } from "@/lib/format";
-import { SourceRefs } from "./SourceRefs";
 
 /**
- * 「事件内容」（優良事業者は「掲載内容」）：カテゴリ別の項目（最後に概要）。
+ * 「事件内容」：カテゴリ別の項目（最後に概要）。
  * 名前・地域・発生日はページ上部の基本情報カードに表示しているため、ここには含めない。報道日は公開ページに表示しない（データは DB に残る）。
  * 「情報源で確認できる事項」（case_facts）は公開ページには表示しない（データは DB に残し、管理画面で編集できる）。
  */
@@ -43,27 +41,6 @@ function renderFields(item: Case): [string, ReactNode][] {
             items={item.administrativeActions}
             empty="本ページで確認した情報源には、行政処分に関する記載はありません。"
           />,
-        ],
-        ["概要", <Summary key="s" source={item.summary} />],
-      ];
-    case "good-business":
-      return [
-        ["事業者名", item.businessName],
-        ["地域", item.region],
-        ["業種", item.businessType],
-        ["取り組み内容", <BulletList key="i" items={item.initiatives} />],
-        ["掲載理由", item.listingReason],
-        [
-          "認定・表彰等",
-          <ul key="c" className="space-y-1">
-            {item.certifications.map((c) => (
-              <li key={c.name}>
-                {c.name}
-                <span className="text-slate-400">（{c.grantor}・{formatDateJa(c.date)}）</span>
-                <SourceRefs ids={c.sourceIds} sources={item.sources} />
-              </li>
-            ))}
-          </ul>,
         ],
         ["概要", <Summary key="s" source={item.summary} />],
       ];
