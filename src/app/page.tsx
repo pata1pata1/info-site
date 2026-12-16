@@ -54,10 +54,10 @@ export default async function Home() {
         <NewsList items={news} />
       </section>
 
-      <section id="tiktok" aria-labelledby="tiktok-title" className="mt-12 bg-section px-4 py-12 text-center md:py-16">
+      <section id="tiktok" aria-labelledby="tiktok-title" className="mt-12 scroll-mt-20 bg-section px-4 py-12 text-center md:py-16">
         <div className="mx-auto max-w-5xl text-pretty leading-relaxed text-slate-300">
-          <h2 id="tiktok-title" className="text-balance text-xl font-bold text-slate-50 md:text-3xl">
-            <span aria-hidden="true">🐾 </span>TikTokグループチャット <span className="inline-block text-cyan-100">メンバー募集中！</span>
+          <h2 id="tiktok-title" className="text-balance text-lg font-bold text-slate-50 md:text-3xl">
+            <span aria-hidden="true">🐾 </span><span className="inline-block">TikTokグループチャット</span> <span className="block text-cyan-100 md:inline">メンバー募集中！</span>
           </h2>
           <p className="mt-5 text-balance text-lg font-bold">動物たちの未来を、一緒に変えていきませんか？</p>
           <p className="mt-3">
