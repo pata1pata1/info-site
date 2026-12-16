@@ -62,18 +62,6 @@ export function AuthNav() {
     );
   }
 
-  const next = pathname.startsWith("/login") || pathname.startsWith("/signup") ? "/" : pathname;
-  return (
-    <div className="flex items-center gap-1">
-      <Link href={`/login?next=${encodeURIComponent(next)}`} className={`${linkClass} text-slate-300 hover:bg-black/[0.04] hover:text-slate-100`}>
-        ログイン
-      </Link>
-      <Link
-        href={`/signup?next=${encodeURIComponent(next)}`}
-        className={`${linkClass} border border-cyan-300/40 bg-cyan-500/15 text-cyan-100 hover:bg-cyan-500/25`}
-      >
-        会員登録
-      </Link>
-    </div>
-  );
+  // 未ログイン時の案内は事案詳細の情報提供コメント欄に限定する。
+  return null;
 }
