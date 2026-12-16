@@ -11,6 +11,7 @@ export const revalidate = 300;
 
 export async function generateMetadata(): Promise<Metadata> {
   const { home } = await getSiteContent();
+  const images = [{ url: "/social.jpg", width: 1200, height: 630, alt: "アニマルハピネス｜動物に幸せの権利を" }];
   return {
     // canonical は各公開ページで相対パスを指定する（ここで指定すると全ページに継承されてしまうため）
     metadataBase: new URL(siteUrl),
@@ -20,6 +21,8 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     description: toPlainText(home.description),
     applicationName: home.siteName,
+    openGraph: { type: "website", siteName: home.siteName, locale: "ja_JP", images },
+    twitter: { card: "summary_large_image", images },
     // Google Search Console の所有権確認
     verification: { google: "ixrcXoZGT9zQxP10S1IFnLz4n6gjKPbdcAgSBpjXeDw" },
   };
