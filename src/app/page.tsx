@@ -87,6 +87,18 @@ export default async function Home() {
           <p>どちらのクラスも動物たちを想う気持ちは同じ。</p>
           <p className="mt-2 text-balance font-bold text-slate-50">自分に合ったクラスで、無理なく楽しく一緒に活動しませんか？</p>
           <p className="mt-4 text-balance text-cyan-100"><span aria-hidden="true">🐾 </span>皆さまのご参加を心よりお待ちしています。</p>
+
+          <div className="mt-8">
+            <p className="text-balance">参加をご希望の方は、TikTokでゆたてぃ@動物警備隊に希望の組（1組・2組）をお伝えください。</p>
+            <a
+              href="https://www.tiktok.com/@yuta_ty"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-cyan-100 px-6 py-3 font-bold text-white transition-colors hover:bg-cyan-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-200 sm:w-auto"
+            >
+              TikTokで参加について問い合わせる
+            </a>
+          </div>
         </div>
       </section>
     </>
